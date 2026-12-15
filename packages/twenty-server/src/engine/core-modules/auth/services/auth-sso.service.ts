@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 
-import { isNonEmptyString } from 'twenty-shared/utils';
+import { isDefined, isNonEmptyString } from 'twenty-shared/utils';
 import { Repository } from 'typeorm';
 
 import {
@@ -21,6 +21,10 @@ export class AuthSsoService {
   ) {}
 
   private getAuthProviderColumnNameByProvider(authProvider: AuthProviderEnum) {
+    if (authProvider === AuthProviderEnum.OIDC) {
+      return undefined;
+    }
+
     if (authProvider === AuthProviderEnum.Google) {
       return 'isGoogleAuthEnabled';
     }
@@ -46,9 +50,14 @@ export class AuthSsoService {
     ) {
       // Multi-workspace enable mode but on non workspace url.
       // so get the first workspace with the current auth method enable
+      const authProviderColumnName =
+        this.getAuthProviderColumnNameByProvider(authProvider);
+
       const workspace = await this.workspaceRepository.findOne({
         where: {
-          [this.getAuthProviderColumnNameByProvider(authProvider)]: true,
+          ...(isDefined(authProviderColumnName)
+            ? { [authProviderColumnName]: true }
+            : {}),
           workspaceUsers: {
             user: {
               email,

@@ -28,7 +28,7 @@ const isAuthEnabledOrThrow = (
   ) {
     return true;
   }
-  if (provider === AuthProviderEnum.SSO) {
+  if (provider === AuthProviderEnum.SSO || provider === AuthProviderEnum.OIDC) {
     return true;
   }
 
@@ -52,6 +52,9 @@ const isAuthEnabled = (
     provider === AuthProviderEnum.Password &&
     workspace.isPasswordAuthEnabled
   ) {
+    return true;
+  }
+  if (provider === AuthProviderEnum.OIDC) {
     return true;
   }
 

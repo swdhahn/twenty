@@ -104,6 +104,8 @@ describe('SignInUpGlobalScopeForm', () => {
       google: true,
       magicLink: false,
       microsoft: false,
+      oidc: false,
+      oidcDisplayName: 'SSO',
       password: false,
       sso: [],
     });
@@ -121,6 +123,8 @@ describe('SignInUpGlobalScopeForm', () => {
       google: true,
       magicLink: false,
       microsoft: false,
+      oidc: false,
+      oidcDisplayName: 'SSO',
       password: false,
       sso: [],
     });
@@ -138,6 +142,8 @@ describe('SignInUpGlobalScopeForm', () => {
       google: false,
       magicLink: false,
       microsoft: false,
+      oidc: false,
+      oidcDisplayName: 'SSO',
       password: true,
       sso: [],
     });

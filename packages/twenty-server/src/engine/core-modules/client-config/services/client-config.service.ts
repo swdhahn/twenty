@@ -212,6 +212,8 @@ export class ClientConfigService {
         magicLink: false,
         password: this.twentyConfigService.get('AUTH_PASSWORD_ENABLED'),
         microsoft: this.twentyConfigService.get('AUTH_MICROSOFT_ENABLED'),
+        oidc: this.twentyConfigService.get('AUTH_OIDC_ENABLED'),
+        oidcDisplayName: this.twentyConfigService.get('AUTH_OIDC_DISPLAY_NAME'),
         sso: [],
       },
       signInPrefilled: this.twentyConfigService.get('SIGN_IN_PREFILLED'),

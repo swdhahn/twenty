@@ -20,6 +20,8 @@ export const mockedPublicWorkspaceDataBySubdomain: GetPublicWorkspaceDataByDomai
       magicLink: false,
       password: true,
       microsoft: false,
+      oidc: false,
+      oidcDisplayName: 'SSO',
     },
     authBypassProviders: {
       __typename: 'AuthBypassProviders',

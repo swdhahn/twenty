@@ -2,6 +2,7 @@ import { StyledOnboardingContentContainer } from '@/auth/components/StyledOnboar
 import { SignInUpWithCredentials } from '@/auth/sign-in-up/components/internal/SignInUpWithCredentials';
 import { SignInUpWithGoogle } from '@/auth/sign-in-up/components/internal/SignInUpWithGoogle';
 import { SignInUpWithMicrosoft } from '@/auth/sign-in-up/components/internal/SignInUpWithMicrosoft';
+import { SignInUpWithOidcProvider } from '@/auth/sign-in-up/components/internal/SignInUpWithOidcProvider';
 import { SignInUpWithSso } from '@/auth/sign-in-up/components/internal/SignInUpWithSso';
 import { useHandleResetPassword } from '@/auth/sign-in-up/hooks/useHandleResetPassword';
 import { useSignInUp } from '@/auth/sign-in-up/hooks/useSignInUp';
@@ -38,6 +39,8 @@ export const SignInUpWorkspaceScopeForm = () => {
     shouldOfferBypass && shouldUseBypass
       ? {
           ...workspaceAuthBypassProviders,
+          oidc: false,
+          oidcDisplayName: workspaceAuthProviders.oidcDisplayName,
           sso: [],
         }
       : workspaceAuthProviders;
@@ -51,10 +54,18 @@ export const SignInUpWorkspaceScopeForm = () => {
           <SignInUpWithMicrosoft action="join-workspace" />
         )}
 
+        {providers.oidc && (
+          <SignInUpWithOidcProvider
+            action="join-workspace"
+            displayName={providers.oidcDisplayName}
+          />
+        )}
+
         {providers.sso.length > 0 && <SignInUpWithSso />}
 
         {(providers.google ||
           providers.microsoft ||
+          providers.oidc ||
           providers.sso.length > 0) &&
         providers.password ? (
           <Separator style={{ marginBlock: themeCssVariables.spacing[3] }} />

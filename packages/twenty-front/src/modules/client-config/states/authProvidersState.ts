@@ -8,6 +8,8 @@ export const authProvidersState = createAtomState<AuthProviders>({
     magicLink: false,
     password: true,
     microsoft: false,
+    oidc: false,
+    oidcDisplayName: 'SSO',
     sso: [],
   },
 });

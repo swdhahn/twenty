@@ -282,6 +282,63 @@ export class ConfigVariables {
   ALLOW_REQUESTS_TO_TWENTY_ICONS = true;
 
   @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_AUTH,
+    description: 'Enable or disable login through a generic OIDC provider',
+    type: ConfigVariableType.BOOLEAN,
+  })
+  @IsOptional()
+  AUTH_OIDC_ENABLED = false;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_AUTH,
+    isSensitive: false,
+    description:
+      'Issuer URL of the OIDC provider, used for discovery (e.g. https://auth.example.com/application/o/twenty/)',
+    type: ConfigVariableType.STRING,
+  })
+  @IsUrl({ require_tld: false, require_protocol: true })
+  @ValidateIf((env) => env.AUTH_OIDC_ENABLED)
+  AUTH_OIDC_ISSUER_URL: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_AUTH,
+    isSensitive: false,
+    description: 'Client ID for OIDC authentication',
+    type: ConfigVariableType.STRING,
+  })
+  @ValidateIf((env) => env.AUTH_OIDC_ENABLED)
+  AUTH_OIDC_CLIENT_ID: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_AUTH,
+    isSensitive: true,
+    description: 'Client secret for OIDC authentication',
+    type: ConfigVariableType.STRING,
+  })
+  @ValidateIf((env) => env.AUTH_OIDC_ENABLED)
+  AUTH_OIDC_CLIENT_SECRET: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_AUTH,
+    isSensitive: false,
+    description:
+      'Callback URL for OIDC authentication ({SERVER_URL}/auth/oidc-provider/redirect)',
+    type: ConfigVariableType.STRING,
+  })
+  @IsUrl({ require_tld: false, require_protocol: true })
+  @ValidateIf((env) => env.AUTH_OIDC_ENABLED)
+  AUTH_OIDC_CALLBACK_URL: string;
+
+  @ConfigVariablesMetadata({
+    group: ConfigVariablesGroup.OIDC_AUTH,
+    isSensitive: false,
+    description: 'Provider name shown on the login button',
+    type: ConfigVariableType.STRING,
+  })
+  @IsOptional()
+  AUTH_OIDC_DISPLAY_NAME = 'SSO';
+
+  @ConfigVariablesMetadata({
     group: ConfigVariablesGroup.MICROSOFT_AUTH,
     description: 'Enable or disable Microsoft authentication',
     type: ConfigVariableType.BOOLEAN,

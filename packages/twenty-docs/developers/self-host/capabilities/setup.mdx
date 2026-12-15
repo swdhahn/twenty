@@ -134,6 +134,33 @@ When enabled, only users with `canAccessFullAdminPanel` can create additional wo
 
 Without a valid enterprise key (`ENTERPRISE_KEY`), an instance can hold at most 5 workspaces.
 
+## Login with an OpenID Connect provider (Authentik, Keycloak, ...)
+
+Any OpenID Connect provider can be offered as an instance-wide login button. Users are matched by email: an existing Twenty account signs in to its workspaces, and a new user follows the same invitation and approved-domain rules as Google login.
+
+### Configure Authentik
+
+1. In **Applications → Providers**, create an **OAuth2/OpenID Provider**.
+2. Set **Client type** to **Confidential**.
+3. Add the redirect URI `https://{your-server-domain}/auth/oidc-provider/redirect`.
+4. Keep the default `openid`, `email` and `profile` scope mappings.
+5. Create an **Application** that uses this provider, and note its slug, client ID and client secret.
+
+### Configure in Twenty
+
+Set these variables in the **OIDC_AUTH** section of the admin panel, or in `.env`:
+
+```bash
+AUTH_OIDC_ENABLED=true
+AUTH_OIDC_ISSUER_URL=https://{authentik-domain}/application/o/{application-slug}/
+AUTH_OIDC_CLIENT_ID={client-id}
+AUTH_OIDC_CLIENT_SECRET={client-secret}
+AUTH_OIDC_CALLBACK_URL=https://{your-server-domain}/auth/oidc-provider/redirect
+AUTH_OIDC_DISPLAY_NAME=Authentik
+```
+
+The issuer must serve `.well-known/openid-configuration`, and the Twenty server must be able to reach it. Twenty refuses logins whose `email_verified` claim is `false`; if your Authentik `email` scope mapping returns `false`, create a custom scope mapping that returns `true` for trusted addresses. To make the provider the only way to log in, also set `AUTH_PASSWORD_ENABLED=false`.
+
 ## Gmail & Google Calendar Integration
 
 ### Create Google Cloud Project

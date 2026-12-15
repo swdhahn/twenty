@@ -12,6 +12,7 @@ import { StyledOnboardingContentContainer } from '@/auth/components/StyledOnboar
 import { SignInUpWithCredentials } from '@/auth/sign-in-up/components/internal/SignInUpWithCredentials';
 import { SignInUpWithGoogle } from '@/auth/sign-in-up/components/internal/SignInUpWithGoogle';
 import { SignInUpWithMicrosoft } from '@/auth/sign-in-up/components/internal/SignInUpWithMicrosoft';
+import { SignInUpWithOidcProvider } from '@/auth/sign-in-up/components/internal/SignInUpWithOidcProvider';
 import { useHandleResetPassword } from '@/auth/sign-in-up/hooks/useHandleResetPassword';
 import { useSignInUpForm } from '@/auth/sign-in-up/hooks/useSignInUpForm';
 import {
@@ -249,7 +250,16 @@ export const SignInUpGlobalScopeForm = () => {
           {authProviders.microsoft && (
             <SignInUpWithMicrosoft action={socialSsoAction} isGlobalScope />
           )}
-          {(authProviders.google || authProviders.microsoft) && (
+          {authProviders.oidc && (
+            <SignInUpWithOidcProvider
+              action={socialSsoAction}
+              displayName={authProviders.oidcDisplayName}
+              isGlobalScope
+            />
+          )}
+          {(authProviders.google ||
+            authProviders.microsoft ||
+            authProviders.oidc) && (
             <Separator style={{ marginBlock: themeCssVariables.spacing[3] }} />
           )}
           {/* oxlint-disable-next-line react/jsx-props-no-spreading */}

@@ -14,6 +14,8 @@ const mockClientConfig = {
     magicLink: false,
     password: true,
     microsoft: false,
+    oidc: false,
+    oidcDisplayName: 'SSO',
     sso: [],
   },
   signInPrefilled: false,

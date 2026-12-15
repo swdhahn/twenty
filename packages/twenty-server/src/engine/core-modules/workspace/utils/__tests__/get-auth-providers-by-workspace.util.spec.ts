@@ -29,6 +29,8 @@ describe('getAuthProvidersByWorkspace', () => {
         magicLink: false,
         password: true,
         microsoft: true,
+        oidc: true,
+        oidcDisplayName: 'Authentik',
         sso: [],
       },
     });
@@ -38,6 +40,8 @@ describe('getAuthProvidersByWorkspace', () => {
       magicLink: false,
       password: true,
       microsoft: false,
+      oidc: true,
+      oidcDisplayName: 'Authentik',
       sso: [
         {
           id: 'sso1',
@@ -59,6 +63,8 @@ describe('getAuthProvidersByWorkspace', () => {
         magicLink: false,
         password: true,
         microsoft: true,
+        oidc: true,
+        oidcDisplayName: 'Authentik',
         sso: [],
       },
     });
@@ -68,6 +74,8 @@ describe('getAuthProvidersByWorkspace', () => {
       magicLink: false,
       password: true,
       microsoft: false,
+      oidc: true,
+      oidcDisplayName: 'Authentik',
       sso: [],
     });
   });
@@ -80,6 +88,8 @@ describe('getAuthProvidersByWorkspace', () => {
         magicLink: false,
         password: true,
         microsoft: true,
+        oidc: true,
+        oidcDisplayName: 'Authentik',
         sso: [],
       },
     });
@@ -89,6 +99,8 @@ describe('getAuthProvidersByWorkspace', () => {
       magicLink: false,
       password: true,
       microsoft: false,
+      oidc: true,
+      oidcDisplayName: 'Authentik',
       sso: [
         {
           id: 'sso1',

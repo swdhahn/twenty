@@ -1077,6 +1077,8 @@ export type AuthProviders = {
   google: Scalars['Boolean']['output'];
   magicLink: Scalars['Boolean']['output'];
   microsoft: Scalars['Boolean']['output'];
+  oidc: Scalars['Boolean']['output'];
+  oidcDisplayName: Scalars['String']['output'];
   password: Scalars['Boolean']['output'];
   sso: Array<SsoIdentityProvider>;
 };

@@ -69,6 +69,8 @@ describe('SignInUpWorkspaceScopeForm', () => {
       google: false,
       magicLink: false,
       microsoft: false,
+      oidc: false,
+      oidcDisplayName: 'SSO',
       password: true,
       sso: [],
     });

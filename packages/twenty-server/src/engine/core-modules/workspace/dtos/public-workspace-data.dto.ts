@@ -42,6 +42,12 @@ export class AuthProvidersDTO {
 
   @Field(() => Boolean)
   microsoft: boolean;
+
+  @Field(() => Boolean)
+  oidc: boolean;
+
+  @Field(() => String)
+  oidcDisplayName: string;
 }
 
 @ObjectType('AuthBypassProviders')

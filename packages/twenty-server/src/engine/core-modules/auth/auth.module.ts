@@ -15,6 +15,7 @@ import { ApplicationConnectionsModule } from 'src/engine/core-modules/applicatio
 import { GoogleAPIsAuthController } from 'src/engine/core-modules/auth/controllers/google-apis-auth.controller';
 import { GoogleAuthController } from 'src/engine/core-modules/auth/controllers/google-auth.controller';
 import { MicrosoftAPIsAuthController } from 'src/engine/core-modules/auth/controllers/microsoft-apis-auth.controller';
+import { OidcProviderAuthController } from 'src/engine/core-modules/auth/controllers/oidc-provider-auth.controller';
 import { MicrosoftAuthController } from 'src/engine/core-modules/auth/controllers/microsoft-auth.controller';
 import { OAuthPropagatorController } from 'src/engine/core-modules/auth/controllers/oauth-propagator.controller';
 import { SsoAuthController } from 'src/engine/core-modules/auth/controllers/sso-auth.controller';
@@ -29,6 +30,7 @@ import { GoogleApisServiceAvailabilityService } from 'src/engine/core-modules/au
 import { GoogleAPIsService } from 'src/engine/core-modules/auth/services/google-apis.service';
 import { MicrosoftAPIsService } from 'src/engine/core-modules/auth/services/microsoft-apis.service';
 import { ResetPasswordService } from 'src/engine/core-modules/auth/services/reset-password.service';
+import { OidcProviderClientService } from 'src/engine/core-modules/auth/services/oidc-provider-client.service';
 import { SignInUpService } from 'src/engine/core-modules/auth/services/sign-in-up.service';
 import { UpdateConnectedAccountOnReconnectService } from 'src/engine/core-modules/auth/services/update-connected-account-on-reconnect.service';
 import { SamlAuthStrategy } from 'src/engine/core-modules/auth/strategies/saml.auth.strategy';
@@ -132,6 +134,7 @@ import { AuthService } from './services/auth.service';
   controllers: [
     GoogleAuthController,
     MicrosoftAuthController,
+    OidcProviderAuthController,
     GoogleAPIsAuthController,
     MicrosoftAPIsAuthController,
     OAuthPropagatorController,
@@ -141,6 +144,7 @@ import { AuthService } from './services/auth.service';
   ],
   providers: [
     SignInUpService,
+    OidcProviderClientService,
     ConnectionProviderFlowRedirectService,
     AuthService,
     SamlAuthStrategy,

@@ -11271,6 +11271,11 @@ msgctxt "fieldMetadata.label"
 msgid "Open Records In"
 msgstr "Records openen in"
 
+#. js-lingui-id: JbF5p4
+#: src/engine/core-modules/auth/auth.exception.ts
+msgid "OpenID Connect authentication is disabled."
+msgstr ""
+
 #. js-lingui-id: GYSKkw
 #: src/engine/metadata-modules/flat-page-layout-filter/validators/utils/validate-page-layout-filter-value.util.ts
 msgid "Operand \"{operand}\" is not supported on {type} page layout filters. Supported operands: {supportedOperandList}."
